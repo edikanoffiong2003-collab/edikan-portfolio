@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biomedical Engineering &amp; Clinical Systems | Edikan Offiong James</title>
+  <!-- Styled "EDI" SVG Favicon -->
+  <!-- Styled "EDI" Monogram Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='30%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23292929'/%3E%3Cstop offset='100%25' stop-color='%23080808'/%3E%3C/radialGradient%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='15%25' stop-color='%23ffffff'/%3E%3Cstop offset='85%25' stop-color='%23e5c07b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23bg)' stroke='%23e5c07b' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='25.5' fill='none' stroke='%23e5c07b' stroke-opacity='0.3' stroke-width='0.8'/%3E%3Ctext x='31' y='39' text-anchor='middle' fill='url(%23gold)' font-family='Georgia, Times New Roman, serif' font-style='italic' font-size='21' font-weight='700' letter-spacing='1.5'%3EEDI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+/* ---------- Base ---------- */
+:root {
+  --bg: #000;
+  --card: #111111;
+  --card-border: #2a2a2a;
+  --chip: #1c1c1c;
+  --chip-border: #2f2f2f;
+  --text: #ffffff;
+  --muted: #b5b5b5;
+  --accent: #d9d9d9;
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { background: #000; color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.btn-solid { background: #3a3a3a; color: #fff; }
+.btn-solid:hover { background: #fff; color: #000; border-color: #fff; }
+.btn-nav { background: #2b2b2b; color: #fff; }
+.btn-nav:hover { background: #fff; color: #000; }
+.btn-outline { background: transparent; color: #fff; }
+.btn-outline:hover { background: #fff; color: #000; border-color: #fff; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4vw;
+  background: linear-gradient(#000 60%, transparent);
+}
+
+.logo {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #6b6b6b;
+  border: 2px solid #9a9a9a;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.nav-pill {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 22px;
+  padding: 11px 24px;
+  background: rgba(10, 10, 10, 0.9);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+}
+.nav-pill a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #e4e4e4;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: border-color 0.25s, color 0.25s;
+}
+.nav-pill a:hover { color: #fff; }
+.nav-pill a.active { border-bottom-color: #fff; color: #fff; }
+
+/* ---------- Layout helpers ---------- */
+main { overflow-x: hidden; }
+
+.section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 80px 24px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.3px;
+}
+.section-sub {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 8px 0 36px;
+}
+
+.grid { display: grid; gap: 18px; text-align: left; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.card:hover { transform: translateY(-4px); border-color: #4a4a4a; }
+
+.card h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.card p {
+  font-size: 0.74rem;
+  color: #e6e6e6;
+  line-height: 1.65;
+}
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 16px; }
+.pills span {
+  background: var(--chip);
+  border: 1px solid var(--chip-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.62rem;
+}
+
+.meta {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* ---------- Biomedical Hero ---------- */
+.bio-hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  min-height: 75vh;
+  padding: 130px 24px 40px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 32px;
+  text-align: left;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--chip);
+  border: 1px solid var(--chip-border);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.68rem;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.bio-hero h1 {
+  font-size: 2.15rem;
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.bio-hero p {
+  font-size: 0.78rem;
+  color: #e0e0e0;
+  max-width: 480px;
+  margin-bottom: 24px;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-photo { display: flex; justify-content: center; }
+.hero-photo img {
+  width: min(100%, 340px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: top;
+  filter: grayscale(1) contrast(1.05);
+  border-radius: 50% 50% 18px 18px;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+/* ---------- Company Spotlight ---------- */
+.company-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  text-align: left;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 26px;
+  align-items: start;
+}
+.company-logo-box {
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  background: #1a1a1a;
+  border: 1px solid var(--chip-border);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  flex-shrink: 0;
+}
+.company-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.company-logo-box i {
+  font-size: 2.2rem;
+  color: var(--accent);
+}
+.company-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.company-header h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+}
+.duration-tag {
+  background: var(--chip);
+  border: 1px solid var(--chip-border);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.duty-list {
+  list-style: none;
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+.duty-list li {
+  font-size: 0.74rem;
+  color: #e6e6e6;
+  padding-left: 20px;
+  position: relative;
+}
+.duty-list li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* ---------- Equipment Cards ---------- */
+.equip-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--chip);
+  border: 1px solid var(--chip-border);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+.equip-icon i {
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+.equip-list {
+  list-style: none;
+  margin: 10px 0 4px;
+  display: grid;
+  gap: 7px;
+}
+.equip-list li {
+  font-size: 0.72rem;
+  color: #dcdcdc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.equip-list li i {
+  font-size: 0.6rem;
+  color: #888;
+}
+
+/* ---------- Contact & Footer ---------- */
+.contact-box {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 44px 24px;
+}
+.contact-box p { font-size: 0.78rem; margin: 10px 0 22px; }
+
+.footer {
+  text-align: center;
+  padding: 50px 20px 36px;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 950px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 800px) {
+  .nav-pill {
+    position: static;
+    transform: none;
+    gap: 14px;
+    padding: 9px 14px;
+    overflow-x: auto;
+  }
+  .navbar { gap: 10px; }
+  .btn-nav { display: none; }
+  .bio-hero {
+    grid-template-columns: 1fr;
+    padding-top: 110px;
+    text-align: left;
+  }
+  .hero-photo { order: -1; }
+  .hero-photo img { width: min(70%, 270px); }
+  .company-card { grid-template-columns: 1fr; }
+  .bio-hero h1 { font-size: 1.75rem; }
+}
+
+@media (max-width: 600px) {
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .section-title { font-size: 1.7rem; }
+  .navbar { padding: 12px 14px; }
+  .nav-pill a { font-size: 0.66rem; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="index.html" class="logo" aria-label="Home">EDI</a>
+
+    <nav class="nav-pill" id="nav">
+      <a href="index.html">Software Portfolio</a>
+      <a href="#company" class="active">Experience</a>
+      <a href="#equipment">Equipment</a>
+      <a href="#academic">Academic &amp; Licensure</a>
+    </nav>
+
+    <a href="index.html#contact" class="btn btn-nav">Let's Talk</a>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="bio-hero">
+      <div class="hero-text">
+        <span class="badge"><i class="fa-solid fa-heart-pulse"></i> Clinical Engineering &amp; Physiopharmacology</span>
+        <h1>Biomedical Technology &amp;<br>Medical Equipment Maintenance</h1>
+        <p>Bridging clinical healthcare systems and technical reliability through hands-on preventive maintenance, diagnostic imaging troubleshooting, and laboratory instrumentation support.</p>
+
+        <div class="hero-actions">
+          <a href="index.html" class="btn btn-outline">← Back to Software Portfolio</a>
+          <a href="Edikan-Offiong-James-CV (1).docx" class="btn btn-solid" download>Download CV</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <img src="james-removebg-preview.png" alt="Edikan Offiong James">
+      </div>
+    </section>
+
+    <!-- Company Experience -->
+    <section class="section" id="company">
+      <h2 class="section-title">Clinical Industry Experience</h2>
+      <p class="section-sub">Hands-on biomedical and clinical engineering maintenance placement</p>
+
+      <div class="company-card">
+        <div class="company-logo-box">
+          <img src="clini-rad-logo.webp" alt="Clini-Rad Consult Ltd. Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <i class="fa-solid fa-hospital" style="display:none;"></i>
+        </div>
+
+        <div>
+          <div class="company-header">
+            <div>
+              <h3>Clini-Rad Consult Ltd. (Image Diagnostics Inc.)</h3>
+              <span class="meta">Biomedical Engineering Intern (SIWES) • Port Harcourt, Rivers State</span>
+            </div>
+            <span class="duration-tag">6 Months (May 2026 – Nov 2026)</span>
+          </div>
+
+          <p>Completed an intensive six-month industrial engineering placement at Clini-Rad Consult Ltd., a specialized medical equipment maintenance and clinical engineering subsidiary under Image Diagnostics Inc., supporting diagnostic imaging centers and clinical laboratories across Port Harcourt.</p>
+
+          <ul class="duty-list">
+            <li>Executed scheduled preventive maintenance, fault diagnostics, and corrective troubleshooting on high-end diagnostic radiology and imaging systems.</li>
+            <li>Assisted senior biomedical engineers with X-ray tube replacements, gantry/DAS troubleshooting, and calibration procedures to minimize clinical downtime.</li>
+            <li>Inspected, serviced, and maintained clinical laboratory analyzers, sterilization units, and uninterruptible power supply (UPS) systems protecting sensitive medical hardware.</li>
+            <li>Collaborated directly with radiographers, laboratory scientists, and clinical staff to document maintenance logs and uphold operational safety standards.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipment Worked With -->
+    <section class="section" id="equipment">
+      <h2 class="section-title">Medical Systems &amp; Equipment</h2>
+      <p class="section-sub">Clinical hardware serviced, calibrated, and supported during training</p>
+
+      <div class="grid grid-3">
+
+        <!-- Category 1 -->
+        <article class="card">
+          <div class="equip-icon"><i class="fa-solid fa-x-ray"></i></div>
+          <h3>Diagnostic Imaging &amp; Radiology</h3>
+          <p>Preventive maintenance, mechanical/electrical inspection, and system diagnostics across radiology suites.</p>
+          <ul class="equip-list">
+            <li><i class="fa-solid fa-circle"></i> Siemens Computed Tomography (CT) Scanners</li>
+            <li><i class="fa-solid fa-circle"></i> GE AMX &amp; Diagnostic X-Ray Units</li>
+            <li><i class="fa-solid fa-circle"></i> Fujifilm FCR Computed Radiography Digitizers</li>
+            <li><i class="fa-solid fa-circle"></i> Diagnostic Ultrasound Imaging Systems</li>
+          </ul>
+          <div class="pills">
+            <span>Gantry &amp; DAS</span>
+            <span>X-Ray Tube Servicing</span>
+            
+          </div>
+        </article>
+
+        <!-- Category 2 -->
+        <article class="card">
+          <div class="equip-icon"><i class="fa-solid fa-flask-vial"></i></div>
+          <h3>Clinical Laboratory &amp; Sterilization</h3>
+          <p>Routine calibration, fluidic checks, and operational verification for pathology and microbiology labs.</p>
+          <ul class="equip-list">
+            <li><i class="fa-solid fa-circle"></i> Automated Hematology Analyzers</li>
+            <li><i class="fa-solid fa-circle"></i> Medical Steam Autoclaves &amp; Sterilizers</li>
+            <li><i class="fa-solid fa-circle"></i> Clinical Centrifuges &amp; Microscopes</li>
+            <li><i class="fa-solid fa-circle"></i> Isolated Organ Bath &amp; Physiological Setups</li>
+          </ul>
+          <div class="pills">
+            <span>Calibration</span>
+            <span>Lab Instrumentation</span>
+            
+          </div>
+        </article>
+
+        <!-- Category 3 -->
+        <article class="card">
+          <div class="equip-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Power Protection &amp; Reliability</h3>
+          <p>Ensuring stable, clean power delivery and reliability metrics for high-draw hospital equipment.</p>
+          <ul class="equip-list">
+            <li><i class="fa-solid fa-circle"></i> High-Capacity Medical UPS Power Rooms</li>
+            <li><i class="fa-solid fa-circle"></i> Voltage Regulators &amp; Isolation Transformers</li>
+            <li><i class="fa-solid fa-circle"></i> MTBF, MTTF &amp; MTTR Reliability Analysis</li>
+            <li><i class="fa-solid fa-circle"></i> Preventive Maintenance Scheduling</li>
+          </ul>
+          <div class="pills">
+            <span>UPS Systems</span>
+            <span>Fault Diagnostics</span>
+            <span>Reliability Analysis</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Academic & Certifications -->
+    <section class="section" id="academic">
+      <h2 class="section-title">Education &amp; Certifications</h2>
+      <p class="section-sub">Academic foundation in Biomedical Technology and Physiopharmacology</p>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>B.Tech in Biomedical Technology (Physiopharmacology)</h3>
+          <span class="meta">University of Port Harcourt (UNIPORT) • Expected Nov 2027</span>
+          <p>Specializing in Physiopharmacology and preparing for professional licensure under the Nigerian Institute of Science Laboratory Technology (NISLT). Coursework spans Advanced Scientific Instrumentation, Equipment Reliability, Pharmacology &amp; Toxicology, Histology, and Biostatistics (IBM SPSS &amp; GraphPad Prism).</p>
+          <div class="pills">
+            <span>NISLT Licensure Track</span>
+            <span>Physiopharmacology</span>
+            <span>IBM SPSS</span>
+            <span>GraphPad Prism</span>
+           
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Technical &amp; Medical Certifications</h3>
+          <span class="meta">Udemy Professional Development</span>
+          <p>Completed specialized certifications in <strong>Electronics in Biomedical Engineering: Theory &amp; Repair</strong> and <strong>Medical Writing</strong>, strengthening circuit-level hardware analysis alongside scientific and clinical documentation skills.</p>
+          <div class="pills">
+            <span>Biomedical Electronics</span>
+            <span>Equipment Troubleshooting</span>
+            <span>Medical Writing</span>
+            <span>Reliability Analysis</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="contact-box">
+        <h2 class="section-title">Connect With Me</h2>
+        <p>Open to biomedical engineering roles, clinical equipment support, and health-tech collaborations.</p>
+        <a href="mailto:edikanoffiong2003@gmail.com" class="btn btn-solid">Get In Touch</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Edikan Offiong James. All rights reserved.</p>
+  </footer>
+
+  <script>
+const links = document.querySelectorAll('.nav-pill a[href^="#"]');
+const sections = [...links]
+  .map(link => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
+
+function setActive() {
+  const y = window.scrollY + window.innerHeight * 0.35;
+  let current = sections[0];
+  sections.forEach(sec => {
+    if (sec.offsetTop <= y) current = sec;
+  });
+  links.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current.id);
+  });
+}
+
+window.addEventListener('scroll', setActive, { passive: true });
+window.addEventListener('load', setActive);
+  </script>
+</body>
+</html>
